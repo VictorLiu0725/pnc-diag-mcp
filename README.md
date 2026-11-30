@@ -6,7 +6,7 @@
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/victorliu0725/pnc-diag-mcp)
 [![Pro Edition](https://img.shields.io/badge/Pro_Edition-Root--Cause_Operators_%26_5--Panel_Plots-0ea5e9)](https://gumroadalbert.gumroad.com/l/pnc-diag-pro)
 
-**Stop scrubbing multi-GB `.mcap`, `.db3`, and `.bag` recordings in PlotJuggler for hours.**
+**Fast 3-second offline pre-triage & CI layer for multi-GB `.mcap`, `.db3`, and `.bag` recordings — before you dive into PlotJuggler.**
 `pnc-diag-mcp` reads ROS 2 & ROS 1 bags **100% locally offline with zero ROS 2 installation**, audits topic timing without deserializing payloads, maps Nav2 / Autoware signals via declarative YAML, and exposes read-only tools for MCP-compatible AI coding assistants.
 
 <p align="center">
