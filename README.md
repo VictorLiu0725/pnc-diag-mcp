@@ -3,6 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/pnc-diag-mcp)](https://pypi.org/project/pnc-diag-mcp/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![pnc-diag-mcp MCP server](https://glama.ai/mcp/servers/VictorLiu0725/pnc-diag-mcp/badges/score.svg)](https://glama.ai/mcp/servers/VictorLiu0725/pnc-diag-mcp)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/victorliu0725/pnc-diag-mcp)
 [![Pro Edition](https://img.shields.io/badge/Pro_Edition-Root--Cause_Operators_%26_5--Panel_Plots-0ea5e9)](https://gumroadalbert.gumroad.com/l/pnc-diag-pro)
 
 **Stop scrubbing multi-GB `.mcap`, `.db3`, and `.bag` recordings in PlotJuggler for hours.**
