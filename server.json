@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.VictorLiu0725/pnc-diag-mcp",
+  "title": "PNC-Diag MCP (ROS 2 / MCAP / DB3 Bag Diagnostics)",
+  "description": "Offline ROS 2/Nav2/Autoware .mcap, .db3 & .bag timing audit and signal mapping (zero ROS install)",
+  "repository": {
+    "url": "https://github.com/VictorLiu0725/pnc-diag-mcp",
+    "source": "github",
+    "id": "1457909660"
+  },
+  "websiteUrl": "https://github.com/VictorLiu0725/pnc-diag-mcp",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "pnc-diag-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

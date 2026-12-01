@@ -16,7 +16,7 @@ from pnc_diag.readers import (
     scan_bag_timing,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "DEFAULT_TOPIC_MAP_PATH",
