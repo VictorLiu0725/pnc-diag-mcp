@@ -51,7 +51,7 @@ When localization, planning, and control all fire alarms in the same second, **[
   </a>
 </p>
 
-| Capability | Open-Source Thin (Apache-2.0, Free) | [PNC-Diag MCP Pro (Launch: $49 w/ `EARLYBIRD30`)](https://gumroadalbert.gumroad.com/l/pnc-diag-pro) |
+| Capability | Open-Source Thin (Apache-2.0, Free) | [PNC-Diag MCP Pro (Early-Bird: $39, reg. $79)](https://gumroadalbert.gumroad.com/l/pnc-diag-pro) |
 |---|---|---|
 | Multi-format offline reader (`.mcap`, `.db3`/`.sqlite3`, `.bag`) | ✅ | ✅ (+ schema v1–v4+ SQLite3 recovery without `metadata.yaml`) |
 | Zero-deserialization timing scan & header-time audit | ✅ (`inspect_bag_summary`) | ✅ (`inspect_bag_schema` + calibrated clock checks) |
@@ -74,7 +74,7 @@ env -u PYTHONPATH pip install ./wheels/pnc_diag_pro-0.1.0-cp312-cp312-linux_x86_
 pnc-diag-pro activate "<YOUR-GUMROAD-LICENSE-KEY>"
 ```
 
-👉 **Get PNC-Diag MCP Pro ($49 Early-Bird for first 20 engineers with code `EARLYBIRD30`, regular $79 one-time):** https://gumroadalbert.gumroad.com/l/pnc-diag-pro
+👉 **Get PNC-Diag MCP Pro ($39 Early-Bird for first 20 engineers — no coupon needed, regular $79 one-time):** https://gumroadalbert.gumroad.com/l/pnc-diag-pro
 
 ---
 
@@ -234,6 +234,15 @@ Do not upload raw customer recordings, proprietary bags, credentials, or identif
 2. **No clock synchronization inference:** `observed_header_minus_log_ms` records the difference between a message header timestamp and its recorded log timestamp. By itself, it cannot distinguish sensor clock drift from queueing or transport delay. This edition reports `clock_comparability="unverified"` by default.
 3. **Synthetic examples are exercises, not a blind benchmark:** `fault_sim_kit` produces simplified closed-loop kinematic data, not representative sensor noise, vehicle dynamics, or real-vehicle acceptance data. The repository does not commit `golden_truth.json` or generated bag files, but it does publish the definitions of all 10 scenarios and the code that generates their ground truth. Use a separate, unpublished dataset for blind tests or benchmark evaluations.
 4. **Read-only offline operation:** The tools do not send vehicle commands, change parameters, or operate ROS nodes.
+
+---
+
+## Related Autonomous Driving & Robotics Tools
+
+- 🛠️ **[Autonomy Debug Agent Skill (`$0+` Free / PWYW)](https://gumroadalbert.gumroad.com/l/autonomy-debug)** — 73-file evidence-gated ROS 2 / Nav2 / SLAM debugging skill + 3 Python validators for Claude Code, Codex, and Gemini
+- 🧭 **[3D Spatiotemporal DP + Exact AL-iLQR (3-Language Flagship)](https://github.com/VictorLiu0725/spatiotemporal-dp-al-ilqr-benchmark)** — Zero-solver C++17 + Pure NumPy + 0-Toolbox MATLAB trajectory planner (`<= 0.5 mm` stop-line accuracy, `>200 Hz`, [Gumroad `$39`](https://gumroadalbert.gumroad.com/l/dp-al-ilqr-3lang))
+- 🏎️ **[GameCILQR C++17 (Zero Dependencies, 0.08 ms/step)](https://github.com/VictorLiu0725/gamecilqr-autonomous-driving)** — Interactive continuous game planning (Online 2D Bayesian K-Level + 2-Round IBR + AL-CILQR) across 6 hard driving scenes ([Gumroad `$39`](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17))
+- 📦 **[Autonomous Driving PNC Suite (2-in-1 Bundle — `$49` Early-Bird)](https://gumroadalbert.gumroad.com/l/pnc-suite)** — PNC-Diag MCP Pro + C++17 DP + CILQR Solver together
 
 ---
 
