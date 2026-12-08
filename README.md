@@ -74,7 +74,7 @@ env -u PYTHONPATH pip install ./wheels/pnc_diag_pro-0.1.0-cp312-cp312-linux_x86_
 pnc-diag-pro activate "<YOUR-GUMROAD-LICENSE-KEY>"
 ```
 
-👉 **Get PNC-Diag MCP Pro ($39 Launch Price for first 20 engineers — no coupon needed, regular $79 one-time):** https://gumroadalbert.gumroad.com/l/pnc-diag-pro
+👉 **Get PNC-Diag MCP Pro:** https://gumroadalbert.gumroad.com/l/pnc-diag-pro
 
 ---
 
