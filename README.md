@@ -51,7 +51,7 @@ When localization, planning, and control all fire alarms in the same second, **[
   </a>
 </p>
 
-| Capability | Open-Source Thin (Apache-2.0, Free) | [PNC-Diag MCP Pro (Early-Bird: $39, reg. $79)](https://gumroadalbert.gumroad.com/l/pnc-diag-pro) |
+| Capability | Open-Source Thin (Apache-2.0, Free) | [PNC-Diag MCP Pro (Launch Price: $39)](https://gumroadalbert.gumroad.com/l/pnc-diag-pro) |
 |---|---|---|
 | Multi-format offline reader (`.mcap`, `.db3`/`.sqlite3`, `.bag`) | ✅ | ✅ (+ schema v1–v4+ SQLite3 recovery without `metadata.yaml`) |
 | Zero-deserialization timing scan & header-time audit | ✅ (`inspect_bag_summary`) | ✅ (`inspect_bag_schema` + calibrated clock checks) |
@@ -74,7 +74,7 @@ env -u PYTHONPATH pip install ./wheels/pnc_diag_pro-0.1.0-cp312-cp312-linux_x86_
 pnc-diag-pro activate "<YOUR-GUMROAD-LICENSE-KEY>"
 ```
 
-👉 **Get PNC-Diag MCP Pro ($39 Early-Bird for first 20 engineers — no coupon needed, regular $79 one-time):** https://gumroadalbert.gumroad.com/l/pnc-diag-pro
+👉 **Get PNC-Diag MCP Pro ($39 Launch Price for first 20 engineers — no coupon needed, regular $79 one-time):** https://gumroadalbert.gumroad.com/l/pnc-diag-pro
 
 ---
 
@@ -242,7 +242,7 @@ Do not upload raw customer recordings, proprietary bags, credentials, or identif
 - 🛠️ **[Autonomy Debug Agent Skill (`$0+` Free / PWYW)](https://gumroadalbert.gumroad.com/l/autonomy-debug)** — 73-file evidence-gated ROS 2 / Nav2 / SLAM debugging skill + 3 Python validators for Claude Code, Codex, and Gemini
 - 🧭 **[3D Spatiotemporal DP + Exact AL-iLQR (3-Language Flagship)](https://github.com/VictorLiu0725/spatiotemporal-dp-al-ilqr-benchmark)** — Zero-solver C++17 + Pure NumPy + 0-Toolbox MATLAB trajectory planner (`<= 0.5 mm` stop-line accuracy, `>200 Hz`, [Gumroad `$39`](https://gumroadalbert.gumroad.com/l/dp-al-ilqr-3lang))
 - 🏎️ **[GameCILQR C++17 (Zero Dependencies, 0.08 ms/step)](https://github.com/VictorLiu0725/gamecilqr-autonomous-driving)** — Interactive continuous game planning (Online 2D Bayesian K-Level + 2-Round IBR + AL-CILQR) across 6 hard driving scenes ([Gumroad `$39`](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17))
-- 📦 **[Autonomous Driving PNC Suite (2-in-1 Bundle — `$49` Early-Bird)](https://gumroadalbert.gumroad.com/l/pnc-suite)** — PNC-Diag MCP Pro + C++17 DP + CILQR Solver together
+- 📦 **[Autonomous Driving PNC Suite (2-in-1 Bundle — `$49` Launch Price)](https://gumroadalbert.gumroad.com/l/pnc-suite)** — PNC-Diag MCP Pro + C++17 DP + CILQR Solver together
 
 ---
 
