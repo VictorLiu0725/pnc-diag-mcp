@@ -252,3 +252,7 @@ Do not upload raw customer recordings, proprietary bags, credentials, or identif
 - **Dependencies and provenance:** See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency licenses and acknowledgments of upstream code and design references. The documented runtime and development dependencies use permissive MIT, BSD, or Apache-2.0 licenses; no GPL code is included in this repository.
 
 <!-- mcp-name: io.github.VictorLiu0725/pnc-diag-mcp -->
+
+---
+
+> 🇨🇳 **国内用户便捷获取（B站小店 · 微信/支付宝）**：欢迎前往 **[B站小店](https://b23.tv/ffNI0de)** 获取对应中文版源码包与实机资料。
