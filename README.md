@@ -1,100 +1,81 @@
-# pnc-diag-mcp — Offline ROS 2 / Nav2 / Autoware Bag Diagnostics & MCP Server
+# pnc-diag-mcp — Offline ROS 2 / Nav2 / Autoware Bag Inspector & MCP Server
 
 [![PyPI version](https://img.shields.io/pypi/v/pnc-diag-mcp)](https://pypi.org/project/pnc-diag-mcp/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![pnc-diag-mcp MCP server](https://glama.ai/mcp/servers/VictorLiu0725/pnc-diag-mcp/badges/score.svg)](https://glama.ai/mcp/servers/VictorLiu0725/pnc-diag-mcp)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/victorliu0725/pnc-diag-mcp)
-[![Pro Edition](https://img.shields.io/badge/Pro_Edition-Root--Cause_Operators_%26_5--Panel_Plots-0ea5e9)](https://gumroadalbert.gumroad.com/l/pnc-diag-pro)
 
-**Fast 3-second offline pre-triage & CI layer for multi-GB `.mcap`, `.db3`, and `.bag` recordings — before you dive into PlotJuggler.**
-`pnc-diag-mcp` reads ROS 2 & ROS 1 bags **100% locally offline with zero ROS 2 installation**, audits topic timing without deserializing payloads, maps Nav2 / Autoware signals via declarative YAML, and exposes read-only tools for MCP-compatible AI coding assistants.
+**Fast offline pre-triage & CI inspection for `.mcap`, `.db3`/`.sqlite3`, and ROS 1 `.bag` recordings — before you open PlotJuggler.**
 
-<p align="center">
-  <a href="https://gumroadalbert.gumroad.com/l/pnc-diag-pro">
-    <img src="https://raw.githubusercontent.com/VictorLiu0725/pnc-diag-mcp/main/docs/media/pnc_diag_pro_demo_preview.gif" alt="PNC-Diag Live MCAP Bag Playback and 5-Panel Root-Cause Diagnosis Demo" width="880" />
-  </a>
-</p>
-
-<p align="center">
-  <em>Above: Live offline <code>.mcap</code> telemetry playback (wheel slip @28.1s + control lag @33.0s) and cross-module First-Domino 5-panel diagnosis powered by <a href="https://gumroadalbert.gumroad.com/l/pnc-diag-pro">PNC-Diag MCP Pro</a>.</em>
-</p>
+`pnc-diag-mcp` inspects ROS 2 and ROS 1 bag files **100% locally offline with zero ROS 2 installation**:
+- Audits topic rates, P95 period/jitter, gaps, monotonic regressions, and zero timestamps **without deserializing payloads**
+- Maps Nav2, Autoware Universe, or custom robot topics into standard signal models via declarative YAML
+- Exposes read-only CLI commands (`pnc-diag`) and a stdio MCP server (`pnc-diag-mcp`) for AI coding assistants (Claude Code, Codex, Cursor, etc.)
+- Ships with `fault_sim_kit` to generate 10 reproducible synthetic `.mcap` test recordings locally
 
 ---
 
-## Try the Free Open-Source Foundation in 10 Seconds
+## Try It in 10 Seconds
 
 No ROS 2 install, no Docker, no cloud uploads:
 
 ```bash
-# Run the stdio MCP server directly from PyPI
+# Run the read-only stdio MCP server directly from PyPI
 env -u PYTHONPATH uvx pnc-diag-mcp
 
-# Or install the CLI + synthetic fault-bag generator
+# Or install the CLI + synthetic bag generator and run an offline scan
 env -u PYTHONPATH pip install pnc-diag-mcp
 env -u PYTHONPATH python -m fault_sim_kit.generator
 env -u PYTHONPATH pnc-diag inspect data/golden/case_01_tf_jump
 ```
 
-> **Note for ROS 2 shells:** Prefix commands with `env -u PYTHONPATH` if `/opt/ros/<distro>/setup.bash` is sourced.
+Example output (12,120 messages scanned without payload deserialization):
 
----
-
-## Open-Source Thin vs. PNC-Diag MCP Pro
-
-The open-source repository (Apache-2.0) gives you the offline multi-format reader, zero-deserialization timing auditor, Nav2/Autoware YAML signal mapper, and 10 synthetic example scenarios.
-
-When localization, planning, and control all fire alarms in the same second, **[PNC-Diag MCP Pro](https://gumroadalbert.gumroad.com/l/pnc-diag-pro)** adds 15 compiled deterministic physics operators (`.so` Linux `x86_64` wheels for **Python 3.10–3.13**, including Ubuntu 22.04 & 24.04) to pinpoint the **First Domino**, separate mixed faults, generate 5-panel aligned PNG evidence plots, and enforce CI KPI regression gates:
-
-<p align="center">
-  <a href="https://gumroadalbert.gumroad.com/l/pnc-diag-pro">
-    <img src="https://raw.githubusercontent.com/VictorLiu0725/pnc-diag-mcp/main/docs/media/cover_02_four_faults_en.png" alt="PNC-Diag MCP Pro 4 Real-World Fault Benchmarks (6/6 Accurate, 0 False Alarms)" width="880" />
-  </a>
-</p>
-
-| Capability | Open-Source Thin (Apache-2.0, Free) | [PNC-Diag MCP Pro (Launch Price: $39)](https://gumroadalbert.gumroad.com/l/pnc-diag-pro) |
-|---|---|---|
-| Multi-format offline reader (`.mcap`, `.db3`/`.sqlite3`, `.bag`) | ✅ | ✅ (+ schema v1–v4+ SQLite3 recovery without `metadata.yaml`) |
-| Zero-deserialization timing scan & header-time audit | ✅ (`inspect_bag_summary`) | ✅ (`inspect_bag_schema` + calibrated clock checks) |
-| Bounded signal mapping (`nav2` / `autoware` / custom YAML) | ✅ (`sample_mapped_signals`) | ✅ |
-| Full-bag Top-K streaming anomaly anchoring | — | ✅ (`detect_anomaly_windows`) |
-| Localization jump vs. wheel-odometry slip arbitration (IMU) | — | ✅ (`analyze_localization_health`) |
-| Planning trajectory jumps, curvature & LiDAR obstacle clearance | — | ✅ (`analyze_planning_health`) |
-| Control CTE/HE, cross-correlation actuation lag & FFT oscillation | — | ✅ (`analyze_control_health`) |
-| Cross-module First-Domino causal adjudication + 5-panel PNG plot | — | ✅ (`correlate_root_cause_and_plot`) |
-| CI regression KPI gates (`--assert-healthy`, `--assert-kpi`) | — | ✅ (`pnc-diag-pro diagnose`) |
-| Offline field operation (no ROS 2 runtime, no cloud upload) | ✅ | ✅ (up to 3 machines + 7-day air-gapped field grace) |
-
-**Plug-and-play upgrade:** `pnc-diag-mcp` automatically discovers `pnc-diag-pro` when installed in the same Python environment—zero MCP client reconfiguration required:
-
-```bash
-# 1. Install the compiled Pro wheel matching your Python (3.10 / 3.11 / 3.12 / 3.13)
-env -u PYTHONPATH pip install ./wheels/pnc_diag_pro-0.1.0-cp312-cp312-linux_x86_64.whl
-
-# 2. Activate once online (writes a 7-day offline cache for air-gapped field testing)
-pnc-diag-pro activate "<YOUR-GUMROAD-LICENSE-KEY>"
+```text
+Bag=data/golden/case_01_tf_jump format=mcap files=1 duration=59.98s messages=12120
+Available roles: ['control_cmd', 'diagnostics', 'imu', 'laser_scan', 'local_plan', 'localization_pose', 'odom_pose', 'tf']
+Missing roles: ['solver_status']
+Clock comparability: unverified (open-source thin edition does not assume cross-topic sync)
+  - /amcl_pose (role=localization_pose): count=600, rate=10.0Hz, p95_jitter=0.0ms, obs_hdr_minus_log=0.0ms
+  - /cmd_vel (role=control_cmd): count=1500, rate=25.0Hz, p95_jitter=0.0ms, obs_hdr_minus_log=Nonems
+  - /diagnostics (role=diagnostics): count=120, rate=2.0Hz, p95_jitter=0.0ms, obs_hdr_minus_log=0.0ms
+  - /imu/data (role=imu): count=3000, rate=50.0Hz, p95_jitter=0.0ms, obs_hdr_minus_log=0.0ms
+  - /odom (role=odom_pose): count=3000, rate=50.0Hz, p95_jitter=0.0ms, obs_hdr_minus_log=0.0ms
+  - /plan (role=local_plan): count=300, rate=5.0Hz, p95_jitter=0.0ms, obs_hdr_minus_log=0.0ms
+  - /scan (role=laser_scan): count=600, rate=10.0Hz, p95_jitter=0.0ms, obs_hdr_minus_log=0.0ms
+  - /tf (role=tf): count=3000, rate=50.0Hz, p95_jitter=0.0ms, obs_hdr_minus_log=Nonems
 ```
 
-👉 **Get PNC-Diag MCP Pro:** https://gumroadalbert.gumroad.com/l/pnc-diag-pro
+> **Note for ROS 2 shells:** Prefix commands with `env -u PYTHONPATH` if `/opt/ros/<distro>/setup.bash` is sourced, so system ROS Python paths do not leak into your virtual environment.
 
 ---
 
-## Features and Open-Source Scope
+## Why This Exists
 
-### Included and working in Apache-2.0 Thin Edition
+When a robot misbehaves in the field and dumps a multi-GB `.mcap` or `.db3` recording, the first 10 minutes are usually repetitive boilerplate before you even know which 5-second window to plot in PlotJuggler:
+- Which topics actually exist, and did any required sensor drop out or stall?
+- Are timestamps monotonic, zeroed, or drifting relative to log time?
+- How do you let a terminal workflow or coding agent inspect bounded slices of `/amcl_pose`, `/odom`, or `/cmd_vel` without installing ROS 2 on a laptop or blowing up context windows?
 
-1. **Offline multi-format discovery and timing scans without payload deserialization** (`src/pnc_diag/readers/`, `src/pnc_diag/inspector.py`)
+`pnc-diag-mcp` handles that fast, read-only offline pre-triage layer so you know exactly where to zoom in with PlotJuggler or Foxglove.
+
+---
+
+## What's Included (Apache-2.0 Open-Source Scope)
+
+1. **Offline multi-format discovery and zero-deserialization timing scans** (`src/pnc_diag/readers/`, `src/pnc_diag/inspector.py`)
    - Detects `.mcap`, `.db3` / `.sqlite3`, ROS 1 `.bag`, and ROS 2 bag directories; validates relative paths in `metadata.yaml`.
    - Audits each topic in its original storage order: message count, duration, mean rate, median and P95 period, P95 jitter, gaps (`heuristic_large_gap`), timestamp regressions (`monotonic_violations`), and zero timestamps (`zero_timestamps`).
-   - Uses bounded early-message sampling to check for `header.stamp`, count zero header stamps, and report the neutral `observed_header_minus_log_ms` observation. It does not assume cross-topic clock synchronization.
+   - Uses bounded early-message sampling to check for `header.stamp`, count zero header stamps, and report the neutral `observed_header_minus_log_ms` observation without assuming cross-topic clock synchronization.
 2. **Standard signal models and declarative YAML mapping** (`src/pnc_diag/models/`, `configs/`)
-   - Includes standard mappings for Nav2 ([configs/topic_map.nav2.yaml](configs/topic_map.nav2.yaml)) and Autoware Universe ([configs/topic_map.autoware.yaml](configs/topic_map.autoware.yaml)).
+   - Bundled presets for Nav2 ([configs/topic_map.nav2.yaml](configs/topic_map.nav2.yaml)) and Autoware Universe ([configs/topic_map.autoware.yaml](configs/topic_map.autoware.yaml)), plus custom YAML support.
    - Extracts dot paths and array elements (for example, `pose.covariance[0]`), converts `FLU` / `FRD` frames and `rad` / `deg` units, and returns `PoseSample`, `TwistSample`, `ImuSample`, `PathSample`, `ControlCmdSample`, `LaserScanSample`, and `DiagnosticEvent` values.
-3. **Small CLI and stdio MCP server** (`src/pnc_diag/cli.py`, `src/pnc_diag/mcp_server.py`)
-   - CLI commands: `pnc-diag inspect` and `pnc-diag preview`.
-   - The `pnc-diag-mcp` stdio server exposes three tools: `ping`, `inspect_bag_summary`, and `sample_mapped_signals`.
+3. **CLI and read-only stdio MCP server** (`src/pnc_diag/cli.py`, `src/pnc_diag/mcp_server.py`)
+   - CLI commands: `pnc-diag inspect` and `pnc-diag preview` (with `--json` support for scripts and CI).
+   - MCP stdio server exposing three bounded, read-only tools: `ping`, `inspect_bag_summary`, and `sample_mapped_signals`.
    - Includes the orchestration [SKILL.md](.agents/skills/pnc-slam-diag/SKILL.md) and [fault pattern reference](.agents/skills/pnc-slam-diag/references/fault_patterns.md).
 4. **Reproducible synthetic examples** (`fault_sim_kit/`)
-   - Generates one baseline recording and nine synthetic fault, missing-data, or zero-timestamp examples under `data/golden/` for integration and regression exercises.
+   - Generates one baseline recording and nine synthetic fault, missing-data, or zero-timestamp `.mcap` recordings under `data/golden/` for integration and regression exercises.
 
 ---
 
@@ -107,10 +88,9 @@ pnc-diag-pro activate "<YOUR-GUMROAD-LICENSE-KEY>"
 > **Notes**
 > 1. The default Nav2 and Autoware topic maps are bundled in the wheel under `pnc_diag._configs`. The default Nav2 map loads without `--map-config` whether you use `uv sync`, `pip install -e .`, or install the wheel from another directory. Use `--map-config autoware` for the bundled Autoware map, or pass a path to a custom YAML map.
 > 2. In a source checkout, `python -m fault_sim_kit.generator` writes to `<repo>/data/golden/` by default. After a non-editable install, it writes to `./data/golden/` in the current working directory. Use `--out <directory>` to choose another location.
-> 3. If your shell has sourced ROS 2 (for example, Humble or Jazzy), prefix commands with `env -u PYTHONPATH` to keep system Python paths out of the virtual environment.
 
 ```bash
-# Option 1: Install from PyPI (recommended)
+# Option 1: Install from PyPI
 env -u PYTHONPATH pip install pnc-diag-mcp
 pnc-diag --version
 
@@ -124,40 +104,38 @@ env -u PYTHONPATH uv run pnc-diag --version
 
 ---
 
-## Synthetic Examples and Tests
-
-The distribution does not contain the approximately 47 MB of generated `.mcap` files. Run the tests or generate the examples locally:
+## CLI Usage
 
 ```bash
-# Lint and run all unit tests; pre-existing data/golden/ files are not required.
-env -u PYTHONPATH uv run ruff check .
-env -u PYTHONPATH uv run pytest
+# Inspect timing, topic-role coverage, and neutral header-time observations
+env -u PYTHONPATH uv run pnc-diag inspect data/golden/case_01_tf_jump
 
-# Generate all 10 synthetic MCAP examples under data/golden/.
-env -u PYTHONPATH uv run python -m fault_sim_kit.generator
+# Inspect missing-sensor and zero-timestamp counterexamples
+env -u PYTHONPATH uv run pnc-diag inspect data/golden/case_08_missing_imu_and_scan
+env -u PYTHONPATH uv run pnc-diag inspect data/golden/case_09_invalid_zero_stamps --json
+
+# Preview bounded samples of mapped standard signals
+env -u PYTHONPATH uv run pnc-diag preview data/golden/nav_baseline --role odom_pose --limit 3
+env -u PYTHONPATH uv run pnc-diag preview data/golden/case_01_tf_jump --topic /amcl_pose --t-start 44.5 --t-end 46.0 --json
+
+# Inspect a recording with the bundled Autoware preset or a custom mapping file
+env -u PYTHONPATH uv run pnc-diag inspect /path/to/autoware_bag --map-config autoware
+env -u PYTHONPATH uv run pnc-diag inspect /path/to/autoware_bag --map-config configs/topic_map.autoware.yaml
 ```
 
 ---
 
-## CLI Usage
+## Synthetic Examples and Tests
 
-This edition provides the `inspect` and `preview` commands:
+The repository does not commit the ~47 MB of generated `.mcap` files. Run the tests or generate the examples locally:
 
 ```bash
-# Inspect timing, topic-role coverage, and neutral header-time observations.
-env -u PYTHONPATH uv run pnc-diag inspect data/golden/case_01_tf_jump
+# Lint and run all unit tests; pre-existing data/golden/ files are not required
+env -u PYTHONPATH uv run ruff check .
+env -u PYTHONPATH uv run pytest
 
-# Inspect missing-sensor and zero-timestamp counterexamples.
-env -u PYTHONPATH uv run pnc-diag inspect data/golden/case_08_missing_imu_and_scan
-env -u PYTHONPATH uv run pnc-diag inspect data/golden/case_09_invalid_zero_stamps --json
-
-# Preview bounded samples of mapped standard signals.
-env -u PYTHONPATH uv run pnc-diag preview data/golden/nav_baseline --role odom_pose --limit 3
-env -u PYTHONPATH uv run pnc-diag preview data/golden/case_01_tf_jump --topic /amcl_pose --t-start 44.5 --t-end 46.0 --json
-
-# Inspect a recording with the bundled Autoware preset or a custom mapping file.
-env -u PYTHONPATH uv run pnc-diag inspect /path/to/autoware_bag --map-config autoware
-env -u PYTHONPATH uv run pnc-diag inspect /path/to/autoware_bag --map-config configs/topic_map.autoware.yaml
+# Generate all 10 synthetic MCAP examples under data/golden/
+env -u PYTHONPATH uv run python -m fault_sim_kit.generator
 ```
 
 ---
@@ -217,32 +195,66 @@ The Agent Skill is in [.agents/skills/pnc-slam-diag/SKILL.md](.agents/skills/pnc
 
 ---
 
-## Try It and Share Feedback
-
-Start with the generated synthetic examples, then try `pnc-diag inspect <bag_path>` or `pnc-diag preview <bag_path>` on a recording you are authorized to analyze. This edition provides inspection and signal sampling, not a definitive root-cause diagnosis.
-
-- **Reproducible bugs:** Open a [Bug report](https://github.com/VictorLiu0725/pnc-diag-mcp/issues/new?template=bug_report.md). Include your Python version, operating system, install method, recording format, command, expected and actual behavior, and sanitized output.
-- **Usage questions, workflow feedback, and feature ideas:** Start a [Discussion](https://github.com/VictorLiu0725/pnc-diag-mcp/discussions).
-
-Do not upload raw customer recordings, proprietary bags, credentials, or identifying logs to public Issues or Discussions. Share a synthetic or anonymized minimal reproduction when possible.
-
----
-
 ## Data and Diagnostic Limitations
 
-1. **Inspection foundation only:** This edition does not calculate quantitative localization, planning, or control anomaly metrics, or make a definitive multi-sensor root-cause determination. Review the evidence manually or use [PNC-Diag MCP Pro](https://gumroadalbert.gumroad.com/l/pnc-diag-pro) for deterministic root-cause adjudication.
+1. **Inspection foundation only:** This open-source edition provides timing inspection and bounded signal sampling — it does not compute quantitative localization/planning/control anomaly metrics or make a definitive multi-sensor root-cause determination.
 2. **No clock synchronization inference:** `observed_header_minus_log_ms` records the difference between a message header timestamp and its recorded log timestamp. By itself, it cannot distinguish sensor clock drift from queueing or transport delay. This edition reports `clock_comparability="unverified"` by default.
 3. **Synthetic examples are exercises, not a blind benchmark:** `fault_sim_kit` produces simplified closed-loop kinematic data, not representative sensor noise, vehicle dynamics, or real-vehicle acceptance data. The repository does not commit `golden_truth.json` or generated bag files, but it does publish the definitions of all 10 scenarios and the code that generates their ground truth. Use a separate, unpublished dataset for blind tests or benchmark evaluations.
 4. **Read-only offline operation:** The tools do not send vehicle commands, change parameters, or operate ROS nodes.
 
 ---
 
-## Related Autonomous Driving & Robotics Tools
+## Feedback and Bug Reports
 
-- 🛠️ **[Autonomy Debug Agent Skill (`$0+` Free / PWYW)](https://gumroadalbert.gumroad.com/l/autonomy-debug)** — 73-file evidence-gated ROS 2 / Nav2 / SLAM debugging skill + 3 Python validators for Claude Code, Codex, and Gemini
-- 🧭 **[3D Spatiotemporal DP + Exact AL-iLQR (3-Language Flagship)](https://github.com/VictorLiu0725/spatiotemporal-dp-al-ilqr-benchmark)** — Zero-solver C++17 + Pure NumPy + 0-Toolbox MATLAB trajectory planner (`<= 0.5 mm` stop-line accuracy, `>200 Hz`, [Gumroad `$39`](https://gumroadalbert.gumroad.com/l/dp-al-ilqr-3lang))
-- 🏎️ **[GameCILQR C++17 (Zero Dependencies, 0.08 ms/step)](https://github.com/VictorLiu0725/gamecilqr-autonomous-driving)** — Interactive continuous game planning (Online 2D Bayesian K-Level + 2-Round IBR + AL-CILQR) across 6 hard driving scenes ([Gumroad `$39`](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17))
-- 📦 **[Autonomous Driving PNC Suite (2-in-1 Bundle — `$49` Launch Price)](https://gumroadalbert.gumroad.com/l/pnc-suite)** — PNC-Diag MCP Pro + C++17 DP + CILQR Solver together
+Start with the generated synthetic examples, then try `pnc-diag inspect <bag_path>` or `pnc-diag preview <bag_path>` on a recording you are authorized to analyze.
+
+- **Reproducible bugs:** Open a [Bug report](https://github.com/VictorLiu0725/pnc-diag-mcp/issues/new?template=bug_report.md) with your Python version, OS, install method, bag format, command, and sanitized output.
+- **Workflow feedback & feature ideas:** Start a [Discussion](https://github.com/VictorLiu0725/pnc-diag-mcp/discussions).
+
+Do not upload raw customer recordings, proprietary bags, credentials, or identifying logs to public Issues or Discussions. Share a synthetic or anonymized minimal reproduction when possible.
+
+---
+
+## Optional Commercial Extension: PNC-Diag MCP Pro
+
+Everything above is standalone and Apache-2.0.
+
+If you also want automated cross-module root-cause adjudication (e.g., separating IMU-backed wheel slip vs. TF jumps, actuation lag via cross-correlation, FFT control oscillation, aligned 5-panel PNG evidence plots, and CI KPI gates), I maintain an optional compiled extension — **[PNC-Diag MCP Pro](https://gumroadalbert.gumroad.com/l/pnc-diag-pro)** (Linux `x86_64` wheels for Python 3.10–3.13, Launch Price: `$39` one-time). `pnc-diag-mcp` auto-discovers it when installed in the same environment with no MCP reconfiguration.
+
+<details>
+<summary>View Open-Source vs. Pro capability table & demo preview</summary>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/VictorLiu0725/pnc-diag-mcp/main/docs/media/pnc_diag_pro_demo_preview.gif" alt="PNC-Diag Pro Live MCAP Bag Playback and 5-Panel Root-Cause Diagnosis Demo" width="820" />
+</p>
+
+| Capability | Open-Source (Apache-2.0, Free) | [PNC-Diag MCP Pro (`$39`)](https://gumroadalbert.gumroad.com/l/pnc-diag-pro) |
+|---|---|---|
+| Multi-format offline reader (`.mcap`, `.db3`/`.sqlite3`, `.bag`) | ✅ | ✅ (+ schema v1–v4+ SQLite3 recovery without `metadata.yaml`) |
+| Zero-deserialization timing scan & header-time audit | ✅ (`inspect_bag_summary`) | ✅ (`inspect_bag_schema` + calibrated clock checks) |
+| Bounded signal mapping (`nav2` / `autoware` / custom YAML) | ✅ (`sample_mapped_signals`) | ✅ |
+| Full-bag Top-K streaming anomaly anchoring | — | ✅ (`detect_anomaly_windows`) |
+| Localization jump vs. wheel-odometry slip arbitration (IMU) | — | ✅ (`analyze_localization_health`) |
+| Planning trajectory jumps, curvature & LiDAR obstacle clearance | — | ✅ (`analyze_planning_health`) |
+| Control CTE/HE, cross-correlation actuation lag & FFT oscillation | — | ✅ (`analyze_control_health`) |
+| Cross-module First-Domino causal adjudication + 5-panel PNG plot | — | ✅ (`correlate_root_cause_and_plot`) |
+| CI regression KPI gates (`--assert-healthy`, `--assert-kpi`) | — | ✅ (`pnc-diag-pro diagnose`) |
+| Offline field operation (no ROS 2 runtime, no cloud upload) | ✅ | ✅ (up to 3 machines + 7-day air-gapped field grace) |
+
+```bash
+# Optional Pro wheel installation
+env -u PYTHONPATH pip install ./wheels/pnc_diag_pro-0.1.0-cp312-cp312-linux_x86_64.whl
+pnc-diag-pro activate "<YOUR-GUMROAD-LICENSE-KEY>"
+```
+
+</details>
+
+### Related Autonomous Driving & Robotics Projects
+
+- **[Autonomy Debug Agent Skill (`$0+` PWYW)](https://gumroadalbert.gumroad.com/l/autonomy-debug)** — 73-file evidence-gated ROS 2 / Nav2 / SLAM debugging protocol + 3 Python validators for Claude Code, Codex, and Cursor
+- **[3D Spatiotemporal DP + Exact AL-iLQR Benchmarks](https://github.com/VictorLiu0725/spatiotemporal-dp-al-ilqr-benchmark)** — Zero-solver C++17 + Pure NumPy + 0-Toolbox MATLAB hierarchical trajectory planner (`<= 0.5 mm` stop-line accuracy)
+- **[GameCILQR C++17](https://github.com/VictorLiu0725/gamecilqr-autonomous-driving)** — Zero-dependency continuous game-theoretic driving planner across 6 interactive scenes
+- **[Autonomous Driving PNC Suite (2-in-1 Bundle, `$49`)](https://gumroadalbert.gumroad.com/l/pnc-suite)** — PNC-Diag MCP Pro + 3D STDP & AL-iLQR (3-Lang) bundled together
 
 ---
 
